@@ -1,0 +1,14 @@
+// 演示声明、修饰器与条件分支。名称和路径均为示例。
+effect "/Demo/Breeze" {
+    duration 3;
+    assetTags ["Demo.Wind", "Demo.Light"];
+    modifier Speed Add Fixed(2.5);
+
+    on Enter when IsReady() && HasSpace(1) {
+        if (HasWind()) {
+            Emit("微风");
+        } else {
+            Hold();
+        }
+    }
+}
